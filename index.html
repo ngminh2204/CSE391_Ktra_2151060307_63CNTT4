@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Quản lý phiếu mượn sách</title>
+</head>
+<body>
+    <header>
+        <a href="#"><p>Quản lý phiếu mượn sách</p></a>
+    </header>
+    <h1 style = "display: flex; justify-content: center;">Quản lý phiếu mượn sách</h1>
+    
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Mã phiếu mượn</th>
+                <th>Họ tên người mượn</th>
+                <th>Mã sách</th>
+                <th>Thể loại sách</th>
+                <th>Ngày mượn</th>
+                <th>Hạn trả</th>
+                <th>SĐT</th>
+                <th>Email</th>
+                <th>Trạng thái</th>
+                <th>Ghi chú</th>
+                <th>Sửa/Xóa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>PM-1234</td>
+                <td>Nguyễn Văn A</td>
+                <td>BK10234</td>
+                <td>CNTT</td>
+                <td>05/05/2026</td>
+                <td>04/06/2026</td>
+                <td>0988596268</td>
+                <td>abc@example.com</td>
+                <td>Đang mượn</td>
+                <td>Ghi chú</td>
+                <td>
+                    <button type="submit" class="btn-sua">Sửa</button>
+                    <button type="submit" class="btn-xoa" onclick="deleterow(this)">Xóa</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>PM-1234</td>
+                <td>Nguyễn Văn A</td>
+                <td>BK10234</td>
+                <td>CNTT</td>
+                <td>05/05/2026</td>
+                <td>04/06/2026</td>
+                <td>0988596268</td>
+                <td>abc@example.com</td>
+                <td>Đang mượn</td>
+                <td>Ghi chú</td>
+                <td>
+                    <button type="submit" class="btn-sua">Sửa</button>
+                    <button type="submit" class="btn-xoa" onclick="deleterow(this)">Xóa</button>
+                </td>            
+            </tr>
+
+            <tr>
+                <td>PM-1234</td>
+                <td>Nguyễn Văn A</td>
+                <td>BK10234</td>
+                <td>CNTT</td>
+                <td>05/05/2026</td>
+                <td>04/06/2026</td>
+                <td>0988596268</td>
+                <td>abc@example.com</td>
+                <td>Đang mượn</td>
+                <td>Ghi chú</td>
+                <td>
+                    <button type="submit" class="btn-sua">Sửa</button>
+                    <button type="submit" class="btn-xoa" onclick="deleterow(this)">Xóa</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button class="open-button" onclick="openForm()">Thêm phiếu</button>
+    <div class="form-popup" id="myForm">
+        <form class="form-container">
+            <h1>Thêm phiếu</h1>
+
+            <label for="borrow-id">Mã phiếu mượn</label>
+            <input type="text" placeholder="Mã phiếu mượn" name="borrow-id" pattern="PM-\d{4}" required>
+
+            <label for="name-id">Tên người mượn</label>
+            <input type="text" placeholder="Tên người mượn" name="name-id" pattern="^[A-Za-z\s]{2,40}$" required>
+
+            <label for="book-id">Mã sách</label>
+            <input type="text" placeholder="Mã sách" name="book-id" pattern="BK\d{5}" required>
+
+            <label for="book-category">Thể loại sách</label>
+            <select name="book-category" id="book-category">
+                <option value="CNTT">CNTT</option>
+                <option value="KT">Kinh tế</option>
+                <option value="NN">Ngoại ngữ</option>
+                <option value="KN">Kỹ năng</option>
+            </select>
+
+            <button type="submit" class="btn" onclick="addRow()">Thêm</button>
+            <button type="button" class="btn cancel" onclick="closeForm()">Đóng</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
